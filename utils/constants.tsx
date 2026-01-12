@@ -20,7 +20,7 @@ export const HERO_SLIDES = [
     title: "INDUSTRIAL PRECISION",
     highlight: "STEEL SYSTEMS",
     desc: "MAG & DMAG Steel Group: Leading manufacturers of high-performance structural steel solutions and architectural perfection.",
-    image: "/images/services/steel-fabrication-1.jpg",
+    image: "/images/banner/banner-2.jpg",
     tag: "Fabrication Excellence"
   },
   {

@@ -110,13 +110,15 @@ const Header: React.FC = () => {
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[120] bg-brand-navy flex flex-col p-6 lg:hidden"
-          >
+         <motion.div 
+  initial={{ x: "100%" }}
+  animate={{ x: 0 }}
+  exit={{ x: "100%" }}
+  transition={{ type: "spring", damping: 30, stiffness: 280 }}
+  className="fixed inset-0 z-[999] bg-brand-navy isolate flex flex-col p-6 lg:hidden"
+  style={{ backgroundColor: "#010101" }}   // force solid background
+>
+
             <div className="flex justify-between items-center mb-12">
               <div className="flex items-center space-x-3">
                 <span className="font-display font-black text-3xl tracking-tighter text-brand-green">MAG</span>

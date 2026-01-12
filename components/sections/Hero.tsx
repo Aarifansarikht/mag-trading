@@ -14,35 +14,38 @@ const Hero: React.FC = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 8000);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
-
+  useEffect(() => {
+    HERO_SLIDES.forEach((slide) => {
+      const img = new window.Image();
+      img.src = slide.image;
+    });
+  }, []);
   return (
     <section className="relative h-screen min-h-[600px] w-full overflow-hidden bg-brand-navy">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
-        >
-          <div className="absolute inset-0 overflow-hidden">
-            <Image
-              src={HERO_SLIDES[current].image}
-              alt={HERO_SLIDES[current].title}
-              fill
-              priority
-              className="object-cover object-center"
-            />
-          </div>
+      <motion.div
+        key={current}
+        initial={{ opacity: 0, scale: 1.05 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+        className="absolute inset-0"
+      >
+        <div className="absolute inset-0 overflow-hidden">
+          <Image
+            src={HERO_SLIDES[current].image}
+            alt={HERO_SLIDES[current].title}
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover object-center"
+          />
+        </div>
 
-          <div className="absolute inset-0 bg-brand-navy/50 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/20 to-transparent" />
-        </motion.div>
-      </AnimatePresence>
+        <div className="absolute inset-0 bg-brand-navy/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/20 to-transparent" />
+      </motion.div>
 
       <div className="container mx-auto px-4 lg:px-12 h-full flex flex-col justify-end pb-16 lg:pb-24 relative z-10">
         <div className="max-w-7xl">
@@ -105,7 +108,7 @@ const Hero: React.FC = () => {
           key={current}
           initial={{ width: "0%" }}
           animate={{ width: "100%" }}
-          transition={{ duration: 8, ease: "linear" }}
+          transition={{ duration: 5, ease: "linear" }}
           className="h-full bg-brand-green"
         />
       </div>
